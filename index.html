@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Propinas para Grupos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>Calculadora de Propinas</h1>
+            <p class="subtitle">Calculado al 10% para tu grupo</p>
+        </header>
+
+        <section class="calculator-card">
+            <div class="input-group">
+                <label for="billTotal">Total de la Cuenta</label>
+                <div class="input-wrapper">
+                    <span class="currency">€</span>
+                    <input type="number" id="billTotal" placeholder="0.00" step="0.01" min="0">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="numPeople">Número de Personas</label>
+                <div class="input-wrapper">
+                    <input type="number" id="numPeople" placeholder="1" min="1" value="1">
+                    <span class="unit">Pers.</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Selección de Propina</label>
+                <div class="tip-grid">
+                    <button type="button" class="tip-btn" data-pct="0.05">5%</button>
+                    <button type="button" class="tip-btn active" data-pct="0.10">10%</button>
+                    <button type="button" class="tip-btn" data-pct="0.15">15%</button>
+                    <button type="button" class="tip-btn" data-pct="0.20">20%</button>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="calculateBtn" class="calculate-btn">Calcular</button>
+                <button id="resetBtn" class="reset-btn">Limpiar</button>
+            </div>
+
+            <hr class="divider">
+
+            <div class="results">
+                <div class="result-item">
+                    <div class="result-label">
+                        <span>Propina Total (10%)</span>
+                    </div>
+                    <div class="result-value" id="totalTip">€0.00</div>
+                </div>
+
+                <div class="result-item primary">
+                    <div class="result-label">
+                        <span>Total por Persona</span>
+                        <small>(Cuenta + Propina)</small>
+                    </div>
+                    <div class="result-value big" id="totalPerPerson">€0.00</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="history-card" id="historyCard" style="display: none;">
+            <div class="history-header">
+                <h2>Historial Reciente</h2>
+                <button id="clearHistoryBtn" class="clear-btn">Limpiar</button>
+            </div>
+            <div id="historyList" class="history-list">
+                <!-- Entradas de historial dinámicas -->
+            </div>
+        </section>
+
+        <section class="contact-card">
+            <h2>Contacta con nosotros</h2>
+            <form id="contactForm">
+                <div class="input-group">
+                    <label for="contactName">Nombre</label>
+                    <input type="text" id="contactName" placeholder="Tu nombre" required>
+                </div>
+                <div class="input-group">
+                    <label for="contactEmail">Email</label>
+                    <input type="email" id="contactEmail" placeholder="tu@email.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="contactMessage">Mensaje</label>
+                    <textarea id="contactMessage" placeholder="¿En qué podemos ayudarte?" required></textarea>
+                </div>
+                <button type="submit" id="submitBtn" class="calculate-btn">Enviar Mensaje</button>
+            </form>
+            <div id="formStatus" class="form-status" style="display: none;"></div>
+        </section>
+    </main>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
